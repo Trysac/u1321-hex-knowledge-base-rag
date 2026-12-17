@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add hexagonal knowledge-base RAG with cited answers, in-memory and pgvector vector stores, a LangChain4j chat adapter, and a 20-question offline eval.
 - Initial project structure from the factory utility template.
