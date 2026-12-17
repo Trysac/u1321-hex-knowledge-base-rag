@@ -1,12 +1,12 @@
 package io.github.trysac.hex_knowledge_base_rag;
 
-/** The input is empty or holds only whitespace. */
-public final class BlankInputException extends IllegalArgumentException {
+/** Thrown when text input is blank after trimming. */
+public final class BlankInputException extends KnowledgeBaseException {
 
   private static final long serialVersionUID = 1L;
 
-  /** Creates the exception with the message {@code input is blank}. */
+  /** Creates the exception with the library's stable blank-input message. */
   public BlankInputException() {
-    super("input is blank");
+    super("BLANK_INPUT", "input is blank");
   }
 }
