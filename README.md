@@ -11,7 +11,7 @@ Java RAG code is usually welded to one model provider. This library puts `ChatMo
 
 ## Install
 
-Maven coordinates `io.github.trysac:hex-knowledge-base-rag`. Until it is published to Maven Central, build it from a release tag with `mvn install`, then declare:
+Maven coordinates `io.github.trysac:hex-knowledge-base-rag`. Until it is published to Maven Central, build it from a checkout with `mvn install`, then declare:
 
 ```xml
 <dependency>
@@ -51,9 +51,8 @@ Adapters and helpers:
 - `InMemoryDocumentRepository` and `InMemoryVectorStoreAdapter` default to `10_000` entries and evict the oldest entry when a new key arrives at capacity. Vector search accepts top-k `1..100` and orders hits by cosine similarity.
 - `PgVectorStoreAdapter(DataSource, int)` accepts dimension `1..4096`, creates the `vector` extension, `kb_chunks` table and HNSW index on first use, and uses prepared statements for values. `topK` is `1..100`; embedding dimensions must match the configured dimension.
 - `KnowledgeBaseConsoleAdapter(IngestDocument, AskQuestion)` delegates `ingest` and `ask`. `KnowledgeBaseBootstrap.inMemory(Function<String,String>)` wires the in-memory adapters.
-- `Text.normalize(String)` trims, lower-cases with `Locale.ROOT`, and throws `BlankInputException` for blank input.
 
-Errors: all library exceptions extend `KnowledgeBaseException`, which carries a stable `code` (`BLANK_INPUT`, `CHAT_MODEL_ERROR`, `INVALID_APPLICATION_INPUT`, `INVALID_DOMAIN_INPUT`, `NO_RELEVANT_CONTEXT`, `PERSISTENCE_ERROR`, `UNCITED_ANSWER`). Invalid application input throws `InvalidApplicationInputException`; invalid domain values throw `InvalidDomainInputException`; missing retrieval context throws `NoRelevantContextException`; an answer without citations or with an unknown chunk citation throws `UncitedAnswerException`.
+Errors: all library exceptions extend `KnowledgeBaseException`, which carries a stable `code` (`CHAT_MODEL_ERROR`, `INVALID_APPLICATION_INPUT`, `INVALID_DOMAIN_INPUT`, `NO_RELEVANT_CONTEXT`, `PERSISTENCE_ERROR`, `UNCITED_ANSWER`). Invalid application input throws `InvalidApplicationInputException`; invalid domain values throw `InvalidDomainInputException`; missing retrieval context throws `NoRelevantContextException`; an answer without citations or with an unknown chunk citation throws `UncitedAnswerException`.
 
 Limits: question length `2_000`; prompt and answer length `20_000`; document id `128`, title `200`, content `100_000`; chunk id `200`, chunk text `500`; chunking input `1_000_000`, chunk size `500`, overlap `50`; embedding dimension `4_096`; citations per answer `50`.
 

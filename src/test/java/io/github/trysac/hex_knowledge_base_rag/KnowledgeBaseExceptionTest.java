@@ -42,8 +42,6 @@ class KnowledgeBaseExceptionTest {
 
   @Test
   void specificExceptionsUseStableCodes() {
-    assertEquals("BLANK_INPUT", new BlankInputException().getCode());
-    assertEquals("input is blank", new BlankInputException().getMessage());
     assertEquals("CHAT_MODEL_ERROR", new ChatModelException("bad model").getCode());
     assertEquals(
         "CHAT_MODEL_ERROR",
